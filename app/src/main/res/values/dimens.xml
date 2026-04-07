@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File: res/values/dimens.xml -->
+<resources>
+    <!-- Editor dimensions -->
+    <dimen name="line_number_padding">12dp</dimen>
+    <dimen name="editor_padding_top">16dp</dimen>
+    <dimen name="editor_padding_right">16dp</dimen>
+    <dimen name="editor_padding_bottom">16dp</dimen>
+    
+    <!-- File list dimensions -->
+    <dimen name="file_item_padding">12dp</dimen>
+    <dimen name="file_icon_size">40dp</dimen>
+    
+    <!-- Console dimensions -->
+    <dimen name="console_padding">12dp</dimen>
+    <dimen name="console_text_size">12sp</dimen>
+    
+    <!-- General spacing -->
+    <dimen name="margin_small">8dp</dimen>
+    <dimen name="margin_medium">16dp</dimen>
+    <dimen name="margin_large">24dp</dimen>
+    
+    <!-- Text sizes -->
+    <dimen name="text_size_small">10sp</dimen>
+    <dimen name="text_size_medium">12sp</dimen>
+    <dimen name="text_size_large">14sp</dimen>
+    <dimen name="text_size_xlarge">18sp</dimen>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File: res/values/arrays.xml -->
+<resources>
+    <!-- File context menu options -->
+    <string-array name="file_context_menu">
+        <item>Open</item>
+        <item>@string/action_rename</item>
+        <item>@string/action_delete</item>
+    </string-array>
+
+    <!-- Theme mode options -->
+    <string-array name="theme_mode_options">
+        <item>@string/theme_dark</item>
+        <item>@string/theme_light</item>
+        <item>@string/theme_system</item>
+    </string-array>
+
+    <!-- Tab size options -->
+    <string-array name="tab_size_options">
+        <item>2</item>
+        <item>4</item>
+        <item>8</item>
+    </string-array>
+
+    <!-- Tab size values (int array) -->
+    <integer-array name="tab_size_values">
+        <item>2</item>
+        <item>4</item>
+        <item>8</item>
+    </integer-array>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File: res/values/colors.xml -->
+<resources>
+    <!-- Primary brand colors -->
+    <color name="primary">#2196F3</color>
+    <color name="primary_dark">#1976D2</color>
+    <color name="primary_light">#BBDEFB</color>
+    <color name="accent">#FF5722</color>
+
+    <!-- Background colors -->
+    <color name="background_primary">#1E1E1E</color>
+    <color name="background_secondary">#252526</color>
+    <color name="background_tertiary">#2D2D30</color>
+    <color name="background_card">#3C3C3C</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="text_tertiary">#808080</color>
+    <color name="text_hint">#606060</color>
+
+    <!-- Syntax highlighting colors (Dark theme) -->
+    <color name="syntax_keyword">#569CD6</color>
+    <color name="syntax_string">#CE9178</color>
+    <color name="syntax_comment">#6A9955</color>
+    <color name="syntax_number">#B5CEA8</color>
+    <color name="syntax_function">#DCDCAA</color>
+    <color name="syntax_annotation">#C586C0</color>
+    <color name="syntax_operator">#D4D4D4</color>
+    <color name="syntax_type">#4EC9B0</color>
+
+    <!-- Console colors -->
+    <color name="console_background">#252526</color>
+    <color name="console_output">#D4D4D4</color>
+    <color name="console_error">#F48771</color>
+    <color name="console_success">#89D185</color>
+    <color name="console_info">#6A9955</color>
+
+    <!-- Line numbers -->
+    <color name="line_number">#858585</color>
+    <color name="line_number_background">#1E1E1E</color>
+    <color name="current_line_highlight">#2D2D30</color>
+
+    <!-- Status colors -->
+    <color name="success">#4CAF50</color>
+    <color name="error">#F44336</color>
+    <color name="warning">#FF9800</color>
+    <color name="info">#2196F3</color>
+
+    <!-- Divider -->
+    <color name="divider">#3C3C3C</color>
+
+    <!-- Light theme variants -->
+    <color name="light_background_primary">#FFFFFF</color>
+    <color name="light_background_secondary">#F3F3F3</color>
+    <color name="light_background_tertiary">#E8E8E8</color>
+    <color name="light_text_primary">#000000</color>
+    <color name="light_text_secondary">#616161</color>
+
+    <!-- Editor specific colors -->
+    <color name="editor_background">#1E1E1E</color>
+</resources>

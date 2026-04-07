@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File: res/values/themes.xml -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme (Dark theme default) -->
+    <style name="Theme.CodeJunko" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryVariant">@color/accent</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+
+        <!-- Background -->
+        <item name="android:colorBackground">@color/background_primary</item>
+        <item name="colorSurface">@color/background_secondary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <!-- Status bar color -->
+        <item name="android:statusBarColor">@color/background_secondary</item>
+        
+        <!-- Navigation bar color -->
+        <item name="android:navigationBarColor">@color/background_secondary</item>
+    </style>
+
+    <!-- Light theme variant -->
+    <style name="Theme.CodeJunko.Light" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorSecondaryVariant">@color/accent</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+
+        <!-- Background -->
+        <item name="android:colorBackground">@color/light_background_primary</item>
+        <item name="colorSurface">@color/light_background_secondary</item>
+        <item name="colorOnSurface">@color/light_text_primary</item>
+
+        <!-- Status bar color -->
+        <item name="android:statusBarColor">@color/light_background_secondary</item>
+        
+        <!-- Navigation bar color -->
+        <item name="android:navigationBarColor">@color/light_background_secondary</item>
+    </style>
+
+    <!-- No ActionBar theme for editor -->
+    <style name="Theme.CodeJunko.NoActionBar" parent="Theme.CodeJunko">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- Dialog theme -->
+    <style name="Theme.CodeJunko.Dialog" parent="Theme.Material3.Dark.Dialog">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="android:colorBackground">@color/background_secondary</item>
+        <item name="colorSurface">@color/background_secondary</item>
+    </style>
+
+    <!-- Button style -->
+    <style name="Theme.CodeJunko.Button" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="backgroundTint">@color/primary</item>
+    </style>
+
+    <!-- Floating Action Button style -->
+    <style name="Theme.CodeJunko.FAB" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">@color/primary</item>
+        <item name="tint">@color/text_primary</item>
+    </style>
+
+    <!-- Toolbar style -->
+    <style name="Theme.CodeJunko.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/background_secondary</item>
+        <item name="titleTextColor">@color/text_primary</item>
+        <item name="subtitleTextColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Card style -->
+    <style name="Theme.CodeJunko.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/background_card</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardElevation">4dp</item>
+    </style>
+</resources>

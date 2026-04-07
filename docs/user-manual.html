@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeJunko - User Manual</title>
+    <style>
+        /* ============================================
+           CSS VARIABLES - Dark Theme Color System
+           Based on app's colors.xml
+           ============================================ */
+        :root {
+            /* Primary brand colors */
+            --primary: #2196F3;
+            --primary-dark: #1976D2;
+            --primary-light: #BBDEFB;
+            --accent: #FF5722;
+
+            /* Background colors */
+            --bg-primary: #1E1E1E;
+            --bg-secondary: #252526;
+            --bg-tertiary: #2D2D30;
+            --bg-card: #3C3C3C;
+
+            /* Text colors */
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --text-tertiary: #808080;
+            --text-hint: #606060;
+
+            /* Syntax highlighting colors */
+            --syntax-keyword: #569CD6;
+            --syntax-string: #CE9178;
+            --syntax-comment: #6A9955;
+            --syntax-number: #B5CEA8;
+            --syntax-function: #DCDCAA;
+            --syntax-annotation: #C586C0;
+            --syntax-operator: #D4D4D4;
+            --syntax-type: #4EC9B0;
+
+            /* Console colors */
+            --console-bg: #252526;
+            --console-output: #D4D4D4;
+            --console-error: #F48771;
+            --console-success: #89D185;
+            --console-info: #6A9955;
+
+            /* Status colors */
+            --success: #4CAF50;
+            --error: #F44336;
+            --warning: #FF9800;
+            --info: #2196F3;
+
+            /* Divider */
+            --divider: #3C3C3C;
+
+            /* Layout */
+            --sidebar-width: 260px;
+            --header-height: 60px;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           SCROLLBAR STYLING
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-card);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-tertiary);
+        }
+
+        /* ============================================
+           LAYOUT - Sidebar + Main Content
+           ============================================ */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           LEFT SIDEBAR NAVIGATION
+           ============================================ */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--divider);
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-logo {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid var(--divider);
+            margin-bottom: 16px;
+        }
+
+        .sidebar-logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .sidebar-logo .logo-subtitle {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 0 12px;
+        }
+
+        .nav-section {
+            margin-bottom: 24px;
+        }
+
+        .nav-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 12px;
+            margin-bottom: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .nav-link:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background-color: var(--primary);
+            color: var(--text-primary);
+        }
+
+        .nav-link .nav-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .nav-link .nav-badge {
+            margin-left: auto;
+            background-color: var(--accent);
+            color: var(--text-primary);
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--divider);
+            margin-top: auto;
+        }
+
+        .sidebar-footer p {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            text-align: center;
+        }
+
+        /* ============================================
+           MAIN CONTENT AREA
+           ============================================ */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .content-header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--divider);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-tertiary);
+            margin-bottom: 8px;
+        }
+
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb span {
+            color: var(--text-primary);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ============================================
+           CONTENT CONTAINER
+           ============================================ */
+        .content-container {
+            padding: 40px;
+            max-width: 1200px;
+        }
+
+        /* ============================================
+           SECTIONS
+           ============================================ */
+        .section {
+            margin-bottom: 48px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .section-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .section-description {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           PARAGRAPHS & TEXT
+           ============================================ */
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           LISTS
+           ============================================ */
+        ul, ol {
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        li strong {
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           CARDS
+           ============================================ */
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--divider);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-body {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           INFO / WARNING / TIP BOXES
+           ============================================ */
+        .info-box {
+            background-color: rgba(33, 150, 243, 0.1);
+            border-left: 4px solid var(--primary);
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+        }
+
+        .info-box.tip {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-left-color: var(--success);
+        }
+
+        .info-box.warning {
+            background-color: rgba(255, 152, 0, 0.1);
+            border-left-color: var(--warning);
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           PHONE MOCKUP / SCREENSHOT STYLES
+           CSS-based phone mockups that match the XML layouts
+           ============================================ */
+        .phone-mockup {
+            width: 320px;
+            margin: 24px auto;
+            background: var(--bg-primary);
+            border-radius: 24px;
+            border: 3px solid var(--bg-card);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.05);
+        }
+
+        .phone-notch {
+            width: 120px;
+            height: 28px;
+            background: var(--bg-secondary);
+            border-radius: 0 0 16px 16px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .phone-screen {
+            background: var(--bg-primary);
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Status bar */
+        .phone-status-bar {
+            height: 24px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        /* App Bar / Toolbar */
+        .mock-toolbar {
+            height: 56px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            border-bottom: 1px solid var(--divider);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .mock-toolbar-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .mock-toolbar-back {
+            width: 24px;
+            height: 24px;
+            margin-right: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        .mock-toolbar-icon {
+            width: 24px;
+            height: 24px;
+            margin-left: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        /* ============================================
+           SCREENSHOT: MAIN SCREEN (File List)
+           ============================================ */
+        .mock-main-content {
+            padding: 8px;
+            height: calc(500px - 24px - 56px - 56px);
+            overflow: hidden;
+        }
+
+        .mock-empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-tertiary);
+        }
+
+        .mock-empty-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .mock-empty-title {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .mock-empty-subtitle {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        /* File list items */
+        .mock-file-list {
+            padding: 8px;
+        }
+
+        .mock-file-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .mock-file-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-card);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 12px;
+        }
+
+        .mock-file-icon.python { background: linear-gradient(135deg, #3776AB, #FFD43B); }
+        .mock-file-icon.java { background: linear-gradient(135deg, #f89820, #5382a1); }
+        .mock-file-icon.js { background: linear-gradient(135deg, #F7DF1E, #323330); }
+        .mock-file-icon.cpp { background: linear-gradient(135deg, #00599C, #004482); }
+
+        .mock-file-info {
+            flex: 1;
+        }
+
+        .mock-file-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .mock-file-meta {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 2px;
+        }
+
+        .mock-fab {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            width: 56px;
+            height: 56px;
+            background: var(--primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+        }
+
+        /* ============================================
+           SCREENSHOT: EDITOR SCREEN
+           ============================================ */
+        .mock-editor-content {
+            height: calc(500px - 24px - 56px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mock-code-area {
+            flex: 1;
+            background: var(--editor-background, #1E1E1E);
+            padding: 12px;
+            font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 11px;
+            line-height: 1.6;
+            overflow: hidden;
+            min-height: 200px;
+        }
+
+        .mock-code-line {
+            display: flex;
+        }
+
+        .mock-line-number {
+            color: var(--line-number, #858585);
+            width: 24px;
+            text-align: right;
+            padding-right: 12px;
+            user-select: none;
+        }
+
+        .mock-line-content {
+            flex: 1;
+        }
+
+        /* Syntax highlighting classes */
+        .syn-keyword { color: var(--syntax-keyword); }
+        .syn-string { color: var(--syntax-string); }
+        .syn-comment { color: var(--syntax-comment); font-style: italic; }
+        .syn-function { color: var(--syntax-function); }
+        .syn-type { color: var(--syntax-type); }
+        .syn-number { color: var(--syntax-number); }
+        .syn-operator { color: var(--syntax-operator); }
+        .syn-annotation { color: var(--syntax-annotation); }
+
+        .mock-console-divider {
+            height: 4px;
+            background: var(--divider);
+        }
+
+        .mock-console {
+            height: 120px;
+            background: var(--console-bg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mock-console-header {
+            height: 28px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .mock-console-clear {
+            font-size: 14px;
+            color: var(--text-tertiary);
+            cursor: pointer;
+        }
+
+        .mock-console-output {
+            flex: 1;
+            padding: 8px 12px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 11px;
+            color: var(--console-output);
+            line-height: 1.5;
+            overflow: hidden;
+        }
+
+        .mock-console-line.success { color: var(--console-success); }
+        .mock-console-line.error { color: var(--console-error); }
+        .mock-console-line.info { color: var(--console-info); }
+
+        .mock-unsaved-badge {
+            position: absolute;
+            top: 88px;
+            right: 8px;
+            background: var(--warning);
+            color: white;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           SCREENSHOT: SETTINGS SCREEN
+           ============================================ */
+        .mock-settings-content {
+            padding: 16px;
+            height: calc(500px - 24px - 56px);
+            overflow: hidden;
+        }
+
+        .mock-settings-section {
+            margin-bottom: 16px;
+        }
+
+        .mock-settings-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mock-settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .mock-settings-label {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .mock-settings-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mock-spinner {
+            background: var(--bg-card);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .mock-color-preview {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 2px solid var(--bg-card);
+        }
+
+        .mock-toggle {
+            width: 40px;
+            height: 22px;
+            background: var(--primary);
+            border-radius: 11px;
+            position: relative;
+        }
+
+        .mock-toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            right: 2px;
+        }
+
+        .mock-font-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mock-font-btn {
+            width: 24px;
+            height: 24px;
+            background: var(--bg-card);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .mock-font-value {
+            font-size: 14px;
+            color: var(--text-primary);
+            width: 24px;
+            text-align: center;
+        }
+
+        /* ============================================
+           SCREENSHOT: DIALOG
+           ============================================ */
+        .mock-dialog-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .mock-dialog {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 24px;
+            width: 100%;
+            max-width: 280px;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+        }
+
+        .mock-dialog-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .mock-input-field {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--divider);
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 14px;
+            color: var(--text-primary);
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .mock-input-label {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-bottom: 6px;
+        }
+
+        .mock-dialog-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .mock-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+        }
+
+        .mock-btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .mock-btn-primary {
+            background: var(--primary);
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           FEATURE GRID
+           ============================================ */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .feature-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--divider);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .feature-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .feature-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           SCREENSHOT CAPTIONS
+           ============================================ */
+        .screenshot-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            margin: 24px 0;
+        }
+
+        .screenshot-wrapper {
+            text-align: center;
+        }
+
+        .screenshot-caption {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content-container {
+                padding: 24px;
+            }
+
+            .content-header {
+                padding: 16px 24px;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 200;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--divider);
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* ============================================
+           CODE BLOCKS
+           ============================================ */
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--divider);
+            border-radius: var(--border-radius);
+            padding: 16px;
+            margin: 16px 0;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           TABLE STYLES
+           ============================================ */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        .styled-table th,
+        .styled-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .styled-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .styled-table td {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .styled-table tr:hover td {
+            background: var(--bg-tertiary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <div class="mobile-menu-btn" onclick="toggleSidebar()">☰</div>
+
+    <div class="app-container">
+        <!-- ============================================
+             LEFT SIDEBAR NAVIGATION
+             ============================================ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <h1>
+                    <div class="logo-icon">⚡</div>
+                    CodeJunko
+                </h1>
+                <div class="logo-subtitle">User Manual v1.0</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Getting Started</div>
+                    <a href="#introduction" class="nav-link active">
+                        <span class="nav-icon">📖</span>
+                        Introduction
+                    </a>
+                    <a href="#features" class="nav-link">
+                        <span class="nav-icon">⭐</span>
+                        Features
+                    </a>
+                    <a href="#installation" class="nav-link">
+                        <span class="nav-icon">📥</span>
+                        Installation
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">User Guide</div>
+                    <a href="#main-screen" class="nav-link">
+                        <span class="nav-icon">📁</span>
+                        File Manager
+                    </a>
+                    <a href="#editor" class="nav-link">
+                        <span class="nav-icon">✏️</span>
+                        Code Editor
+                    </a>
+                    <a href="#settings" class="nav-link">
+                        <span class="nav-icon">⚙️</span>
+                        Settings
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Reference</div>
+                    <a href="#languages" class="nav-link">
+                        <span class="nav-icon">🌐</span>
+                        Languages
+                    </a>
+                    <a href="#shortcuts" class="nav-link">
+                        <span class="nav-icon">⌨️</span>
+                        Shortcuts
+                    </a>
+                    <a href="#faq" class="nav-link">
+                        <span class="nav-icon">❓</span>
+                        FAQ
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>© 2024 CodeJunko. All rights reserved.</p>
+            </div>
+        </aside>
+
+        <!-- ============================================
+             MAIN CONTENT
+             ============================================ -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="breadcrumb">
+                    <a href="#">Docs</a>
+                    <span>/</span>
+                    <span>User Manual</span>
+                </div>
+                <h1 class="page-title">CodeJunko User Manual</h1>
+                <p class="page-subtitle">Your complete guide to writing, editing, and executing code on Android</p>
+            </header>
+
+            <!-- Content Container -->
+            <div class="content-container">
+
+                <!-- ============================================
+                     INTRODUCTION SECTION
+                     ============================================ -->
+                <section class="section" id="introduction">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">📖</span>
+                            Introduction
+                        </h2>
+                    </div>
+                    <p>
+                        <strong>CodeJunko</strong> is a powerful, lightweight code editor designed specifically for Android devices. 
+                        Whether you're a student learning to code, a professional developer on the go, or anyone who needs to 
+                        quickly edit code files, CodeJunko provides a seamless coding experience right in your pocket.
+                    </p>
+                    <p>
+                        With support for multiple programming languages, syntax highlighting, code execution, and extensive 
+                        customization options, CodeJunko transforms your Android device into a capable development environment.
+                    </p>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">💡 Tip</div>
+                        <p>CodeJunko works entirely offline — no internet connection required for editing or executing code.</p>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     FEATURES SECTION
+                     ============================================ -->
+                <section class="section" id="features">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">⭐</span>
+                            Key Features
+                        </h2>
+                    </div>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎨</div>
+                            <h3 class="feature-title">Syntax Highlighting</h3>
+                            <p class="feature-description">
+                                Beautiful, VS Code-inspired syntax highlighting for all supported languages with customizable colors.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">▶️</div>
+                            <h3 class="feature-title">Code Execution</h3>
+                            <p class="feature-description">
+                                Run your code directly within the app and see output in the integrated console panel.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">📁</div>
+                            <h3 class="feature-title">File Management</h3>
+                            <p class="feature-description">
+                                Create, rename, and organize code files with an intuitive file explorer interface.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">🌙</div>
+                            <h3 class="feature-title">Dark Theme</h3>
+                            <p class="feature-description">
+                                Easy on the eyes with a professional dark theme, plus light theme option and custom colors.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">📏</div>
+                            <h3 class="feature-title">Line Numbers</h3>
+                            <p class="feature-description">
+                                Navigate your code easily with line numbers and current line highlighting.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3 class="feature-title">Fast & Lightweight</h3>
+                            <p class="feature-description">
+                                Optimized for performance — handles large files smoothly without lag.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     INSTALLATION SECTION
+                     ============================================ -->
+                <section class="section" id="installation">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">📥</span>
+                            Installation
+                        </h2>
+                    </div>
+
+                    <p>Getting started with CodeJunko is simple. Follow these steps:</p>
+
+                    <ol>
+                        <li><strong>Download the APK</strong> — Obtain the latest CodeJunko APK file from the official release page.</li>
+                        <li><strong>Enable Unknown Sources</strong> — Go to <em>Settings → Security → Unknown Sources</em> and enable installation from unknown sources.</li>
+                        <li><strong>Install</strong> — Open the downloaded APK file and tap "Install".</li>
+                        <li><strong>Launch</strong> — Once installed, tap "Open" or find CodeJunko in your app drawer.</li>
+                    </ol>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Note</div>
+                        <p>CodeJunko requires Android 7.0 (API level 24) or higher for optimal performance.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">📋 System Requirements</div>
+                        <div class="card-body">
+                            <table class="styled-table" style="margin: 0;">
+                                <tr>
+                                    <th>Requirement</th>
+                                    <th>Details</th>
+                                </tr>
+                                <tr>
+                                    <td>Minimum Android Version</td>
+                                    <td>Android 7.0 (API 24)</td>
+                                </tr>
+                                <tr>
+                                    <td>Recommended</td>
+                                    <td>Android 10.0+ (API 29+)</td>
+                                </tr>
+                                <tr>
+                                    <td>Storage Space</td>
+                                    <td>50 MB free space</td>
+                                </tr>
+                                <tr>
+                                    <td>RAM</td>
+                                    <td>2 GB minimum</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     MAIN SCREEN / FILE MANAGER SECTION
+                     ============================================ -->
+                <section class="section" id="main-screen">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">📁</span>
+                            File Manager
+                        </h2>
+                    </div>
+
+                    <p>
+                        The File Manager is your home screen in CodeJunko. It displays all your code files in a clean, 
+                        organized list view. From here, you can create new files, open existing ones, and manage your projects.
+                    </p>
+
+                    <div class="screenshot-container">
+                        <div class="screenshot-wrapper">
+                            <!-- Phone Mockup - Main Screen (Empty State) -->
+                            <div class="phone-mockup">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen">
+                                    <div class="phone-status-bar">
+                                        <span>9:41</span>
+                                        <span>📶 🔋</span>
+                                    </div>
+                                    <div class="mock-toolbar">
+                                        <span class="mock-toolbar-title">CodeJunko</span>
+                                    </div>
+                                    <div class="mock-main-content">
+                                        <div class="mock-empty-state">
+                                            <div class="mock-empty-icon">📂</div>
+                                            <div class="mock-empty-title">No Files Yet</div>
+                                            <div class="mock-empty-subtitle">Create your first file to get started</div>
+                                        </div>
+                                    </div>
+                                    <div class="mock-fab">+</div>
+                                </div>
+                            </div>
+                            <div class="screenshot-caption">Figure 1: Empty state — when you have no files yet</div>
+                        </div>
+
+                        <div class="screenshot-wrapper">
+                            <!-- Phone Mockup - Main Screen (With Files) -->
+                            <div class="phone-mockup">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen">
+                                    <div class="phone-status-bar">
+                                        <span>9:41</span>
+                                        <span>📶 🔋</span>
+                                    </div>
+                                    <div class="mock-toolbar">
+                                        <span class="mock-toolbar-title">CodeJunko</span>
+                                    </div>
+                                    <div class="mock-main-content">
+                                        <div class="mock-file-list">
+                                            <div class="mock-file-item">
+                                                <div class="mock-file-icon python">🐍</div>
+                                                <div class="mock-file-info">
+                                                    <div class="mock-file-name">hello_world.py</div>
+                                                    <div class="mock-file-meta">Python • 1.2 KB</div>
+                                                </div>
+                                            </div>
+                                            <div class="mock-file-item">
+                                                <div class="mock-file-icon java">☕</div>
+                                                <div class="mock-file-info">
+                                                    <div class="mock-file-name">Main.java</div>
+                                                    <div class="mock-file-meta">Java • 2.4 KB</div>
+                                                </div>
+                                            </div>
+                                            <div class="mock-file-item">
+                                                <div class="mock-file-icon js">📜</div>
+                                                <div class="mock-file-info">
+                                                    <div class="mock-file-name">app.js</div>
+                                                    <div class="mock-file-meta">JavaScript • 856 B</div>
+                                                </div>
+                                            </div>
+                                            <div class="mock-file-item">
+                                                <div class="mock-file-icon cpp">⚙️</div>
+                                                <div class="mock-file-info">
+                                                    <div class="mock-file-name">solution.cpp</div>
+                                                    <div class="mock-file-meta">C++ • 3.1 KB</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mock-fab">+</div>
+                                </div>
+                            </div>
+                            <div class="screenshot-caption">Figure 2: File list with multiple code files</div>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 18px; margin: 24px 0 16px; color: var(--text-primary);">Creating a New File</h3>
+                    <p>Tap the floating action button (+) in the bottom-right corner to create a new file:</p>
+
+                    <div class="screenshot-container">
+                        <div class="screenshot-wrapper">
+                            <div class="phone-mockup">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen">
+                                    <div class="phone-status-bar">
+                                        <span>9:41</span>
+                                        <span>📶 🔋</span>
+                                    </div>
+                                    <div class="mock-toolbar">
+                                        <span class="mock-toolbar-title">CodeJunko</span>
+                                    </div>
+                                    <div class="mock-main-content">
+                                        <div class="mock-empty-state">
+                                            <div class="mock-empty-icon">📂</div>
+                                            <div class="mock-empty-title">No Files Yet</div>
+                                            <div class="mock-empty-subtitle">Create your first file to get started</div>
+                                        </div>
+                                    </div>
+                                    <div class="mock-dialog-overlay">
+                                        <div class="mock-dialog">
+                                            <div class="mock-dialog-title">New File</div>
+                                            <div class="mock-input-label">File Name</div>
+                                            <input type="text" class="mock-input-field" value="solution.py" placeholder="e.g., main.py">
+                                            <div class="mock-input-label">Language</div>
+                                            <div class="mock-spinner">Python (.py) ▼</div>
+                                            <div class="mock-dialog-buttons" style="margin-top: 16px;">
+                                                <button class="mock-btn mock-btn-secondary">Cancel</button>
+                                                <button class="mock-btn mock-btn-primary">Create</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="screenshot-caption">Figure 3: New file dialog</div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">📝 File Naming Tips</div>
+                        <p>Use descriptive names with the appropriate file extension (e.g., <code>script.py</code>, <code>app.js</code>, <code>Main.java</code>). The extension determines syntax highlighting and execution behavior.</p>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     CODE EDITOR SECTION
+                     ============================================ -->
+                <section class="section" id="editor">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">✏️</span>
+                            Code Editor
+                        </h2>
+                    </div>
+
+                    <p>
+                        The Code Editor is where the magic happens. Tap any file from the File Manager to open it in 
+                        the editor. You'll see your code with beautiful syntax highlighting, line numbers, and a 
+                        console panel at the bottom for running your code.
+                    </p>
+
+                    <div class="screenshot-container">
+                        <div class="screenshot-wrapper">
+                            <div class="phone-mockup">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen">
+                                    <div class="phone-status-bar">
+                                        <span>9:41</span>
+                                        <span>📶 🔋</span>
+                                    </div>
+                                    <div class="mock-toolbar">
+                                        <span class="mock-toolbar-back">←</span>
+                                        <span class="mock-toolbar-title">hello_world.py</span>
+                                    </div>
+                                    <div class="mock-editor-content">
+                                        <div class="mock-code-area">
+                                            <div class="mock-code-line">
+                                                <span class="mock-line-number">1</span>
+                                                <span class="mock-line-content"><span class="syn-comment"># Simple Python greeting</span></span>
+                                            </div>
+                                            <div class="mock-code-line">
+                                                <span class="mock-line-number">2</span>
+                                                <span class="mock-line-content">&nbsp;</span>
+                                            </div>
+                                            <div class="mock-code-line">
+                                                <span class="mock-line-number">3</span>
+                                                <span class="mock-line-content"><span class="syn-keyword">def</span> <span class="syn-function">greet</span>(<span class="syn-type">name</span>):</span>
+                                            </div>
+                                            <div class="mock-code-line">
+                                                <span class="mock-line-number">4</span>
+                                                <span class="mock-line-content">&nbsp;&nbsp;&nbsp;&nbsp;<span class="syn-keyword">return</span> <span class="syn-string">f"Hello, {name}!"</span></span>
+                                            </div>
+                                            <div class="mock-code-line">
+                                                <span class="mock-line-number">5</span>
+                                                <span class="mock-line-content">&nbsp;</span>
+                                            </div>
+                                            <div class="mock-code-line">
+                                                <span class="mock-line-number">6</span>
+                                                <span class="mock-line-content"><span class="syn-keyword">if</span> __name__ <span class="syn-operator">==</span> <span class="syn-string">"__main__"</span>:</span>
+                                            </div>
+                                            <div class="mock-code-line">
+                                                <span class="mock-line-number">7</span>
+                                                <span class="mock-line-content">&nbsp;&nbsp;&nbsp;&nbsp;<span class="syn-function">print</span>(<span class="syn-function">greet</span>(<span class="syn-string">"World"</span>))</span>
+                                            </div>
+                                            <div class="mock-code-line">
+                                                <span class="mock-line-number">8</span>
+                                                <span class="mock-line-content">&nbsp;</span>
+                                            </div>
+                                        </div>
+                                        <div class="mock-console-divider"></div>
+                                        <div class="mock-console">
+                                            <div class="mock-console-header">
+                                                <span>▶ Console Output</span>
+                                                <span class="mock-console-clear">🗑</span>
+                                            </div>
+                                            <div class="mock-console-output">
+                                                <div class="mock-console-line success">> Running Python...</div>
+                                                <div class="mock-console-line">Hello, World!</div>
+                                                <div class="mock-console-line success">> Process finished with exit code 0</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="screenshot-caption">Figure 4: Code editor with syntax highlighting and console output</div>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 18px; margin: 24px 0 16px; color: var(--text-primary);">Editor Features</h3>
+
+                    <div class="card">
+                        <div class="card-title">🎨 Syntax Highlighting</div>
+                        <div class="card-body">
+                            CodeJunko automatically detects the programming language based on the file extension and applies 
+                            appropriate syntax highlighting. Keywords, strings, comments, functions, and types are all 
+                            color-coded for easy reading — just like in professional IDEs.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">▶ Code Execution</div>
+                        <div class="card-body">
+                            Tap the run button to execute your code. The console panel at the bottom displays real-time output, 
+                            including success messages, errors, and program results. The console can be expanded or collapsed 
+                            by dragging the divider handle.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">💾 Auto-Save & Unsaved Indicator</div>
+                        <div class="card-body">
+                            Your work is automatically saved as you type. When there are unsaved changes, an orange 
+                            "Unsaved" indicator appears in the top-right corner, so you never lose your progress.
+                        </div>
+                    </div>
+
+                    <div class="info-box tip">
+                        <div class="info-box-title">💡 Pro Tip</div>
+                        <p>Use the clear button (🗑) in the console header to remove previous output and start fresh.</p>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     SETTINGS SECTION
+                     ============================================ -->
+                <section class="section" id="settings">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">⚙️</span>
+                            Settings
+                        </h2>
+                    </div>
+
+                    <p>
+                        Customize CodeJunko to match your preferences. Access Settings by tapping the gear icon in the 
+                        toolbar. You can adjust the theme, editor behavior, and syntax highlighting colors.
+                    </p>
+
+                    <div class="screenshot-container">
+                        <div class="screenshot-wrapper">
+                            <div class="phone-mockup">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen">
+                                    <div class="phone-status-bar">
+                                        <span>9:41</span>
+                                        <span>📶 🔋</span>
+                                    </div>
+                                    <div class="mock-toolbar">
+                                        <span class="mock-toolbar-back">←</span>
+                                        <span class="mock-toolbar-title">Settings</span>
+                                    </div>
+                                    <div class="mock-settings-content">
+                                        <div class="mock-settings-section">
+                                            <div class="mock-settings-section-title">Theme</div>
+                                            <div class="mock-settings-row">
+                                                <span class="mock-settings-label">Theme Mode</span>
+                                                <div class="mock-spinner">Dark ▼</div>
+                                            </div>
+                                            <div class="mock-settings-row">
+                                                <span class="mock-settings-label">Background</span>
+                                                <div class="mock-settings-control">
+                                                    <div class="mock-color-preview" style="background: #1E1E1E;"></div>
+                                                    <span style="font-size:16px;">✏️</span>
+                                                </div>
+                                            </div>
+                                            <div class="mock-settings-row">
+                                                <span class="mock-settings-label">Text Color</span>
+                                                <div class="mock-settings-control">
+                                                    <div class="mock-color-preview" style="background: #FFFFFF;"></div>
+                                                    <span style="font-size:16px;">✏️</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mock-settings-section">
+                                            <div class="mock-settings-section-title">Editor</div>
+                                            <div class="mock-settings-row">
+                                                <span class="mock-settings-label">Font Size</span>
+                                                <div class="mock-font-control">
+                                                    <div class="mock-font-btn">−</div>
+                                                    <span class="mock-font-value">14</span>
+                                                    <div class="mock-font-btn">+</div>
+                                                </div>
+                                            </div>
+                                            <div class="mock-settings-row">
+                                                <span class="mock-settings-label">Tab Size</span>
+                                                <div class="mock-spinner">4 ▼</div>
+                                            </div>
+                                            <div class="mock-settings-row">
+                                                <span class="mock-settings-label">Line Numbers</span>
+                                                <div class="mock-toggle"></div>
+                                            </div>
+                                            <div class="mock-settings-row">
+                                                <span class="mock-settings-label">Highlight Current Line</span>
+                                                <div class="mock-toggle"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="screenshot-caption">Figure 5: Settings screen with theme and editor options</div>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 18px; margin: 24px 0 16px; color: var(--text-primary);">Settings Categories</h3>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎨</div>
+                            <h3 class="feature-title">Theme</h3>
+                            <p class="feature-description">
+                                Choose between Dark, Light, or System theme. Customize background and text colors to create your perfect coding environment.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">📝</div>
+                            <h3 class="feature-title">Editor</h3>
+                            <p class="feature-description">
+                                Adjust font size (10-24pt), tab size (2, 4, or 8 spaces), and toggle line numbers and current line highlighting.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">🌈</div>
+                            <h3 class="feature-title">Syntax Colors</h3>
+                            <p class="feature-description">
+                                Customize colors for keywords, strings, comments, and more. Reset to defaults anytime with one tap.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================
+                     LANGUAGES SECTION
+                     ============================================ -->
+                <section class="section" id="languages">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">🌐</span>
+                            Supported Languages
+                        </h2>
+                    </div>
+
+                    <p>CodeJunko supports syntax highlighting and code execution for a variety of programming languages:</p>
+
+                    <table class="styled-table">
+                        <tr>
+                            <th>Language</th>
+                            <th>Extension</th>
+                            <th>Syntax Highlighting</th>
+                            <th>Execution</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Python</strong></td>
+                            <td>.py</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Java</strong></td>
+                            <td>.java</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JavaScript</strong></td>
+                            <td>.js</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C++</strong></td>
+                            <td>.cpp, .cc, .cxx</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C</strong></td>
+                            <td>.c, .h</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kotlin</strong></td>
+                            <td>.kt</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td><strong>HTML</strong></td>
+                            <td>.html, .htm</td>
+                            <td>✅</td>
+                            <td>❌</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CSS</strong></td>
+                            <td>.css</td>
+                            <td>✅</td>
+                            <td>❌</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JSON</strong></td>
+                            <td>.json</td>
+                            <td>✅</td>
+                            <td>❌</td>
+                        </tr>
+                        <tr>
+                            <td><strong>XML</strong></td>
+                            <td>.xml</td>
+                            <td>✅</td>
+                            <td>❌</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Markdown</strong></td>
+                            <td>.md</td>
+                            <td>✅</td>
+                            <td>❌</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plain Text</strong></td>
+                            <td>.txt</td>
+                            <td>✅</td>
+                            <td>❌</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <!-- ============================================
+                     KEYBOARD SHORTCUTS SECTION
+                     ============================================ -->
+                <section class="section" id="shortcuts">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">⌨️</span>
+                            Keyboard Shortcuts
+                        </h2>
+                    </div>
+
+                    <p>When using an external keyboard with your Android device, these shortcuts can speed up your workflow:</p>
+
+                    <table class="styled-table">
+                        <tr>
+                            <th>Shortcut</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl + S</code></td>
+                            <td>Save current file</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl + N</code></td>
+                            <td>Create new file</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl + R</code></td>
+                            <td>Run/execute code</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl + Z</code></td>
+                            <td>Undo</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl + Y</code></td>
+                            <td>Redo</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl + A</code></td>
+                            <td>Select all</td>
+                        </tr>
+                        <tr>
+                            <td><code>Ctrl + F</code></td>
+                            <td>Find in file</td>
+                        </tr>
+                        <tr>
+                            <td><code>Tab</code></td>
+                            <td>Insert tab / indent</td>
+                        </tr>
+                        <tr>
+                            <td><code>Shift + Tab</code></td>
+                            <td>Un-indent</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <!-- ============================================
+                     FAQ SECTION
+                     ============================================ -->
+                <section class="section" id="faq">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <span class="section-icon">❓</span>
+                            Frequently Asked Questions
+                        </h2>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Q: Can I edit multiple files at once?</div>
+                        <div class="card-body">
+                            Currently, CodeJunko supports single-file editing. You can quickly switch between files by going 
+                            back to the File Manager and tapping another file. We're working on tabbed editing for future releases.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Q: Where are my files stored?</div>
+                        <div class="card-body">
+                            Files are stored in the app's internal storage directory, which is private to CodeJunko. 
+                            This ensures your code is secure and not cluttering your device's shared storage. You can 
+                            export files to share them with other apps.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Q: Does CodeJunko support Git?</div>
+                        <div class="card-body">
+                            Git integration is not currently available. However, you can export your files and manually 
+                            commit them to a Git repository using a separate Git client app.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Q: Can I customize the syntax highlighting colors?</div>
+                        <div class="card-body">
+                            Yes! Go to <strong>Settings → Syntax Colors</strong> to customize colors for keywords, strings, 
+                            comments, and other syntax elements. You can also reset to default colors at any time.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Q: Why isn't my code executing?</div>
+                        <div class="card-body">
+                            Make sure you're using a supported language with execution enabled (see the Supported Languages 
+                            table above). Also, ensure your code is syntactically correct — execution errors will be displayed 
+                            in the console output.
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">📧 Need More Help?</div>
+                        <p>If you have questions not covered in this manual, please reach out to our support team at 
+                        <strong>support@codejunko.dev</strong> or visit our GitHub repository for updates and community discussions.</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ============================================
+        // SIDEBAR TOGGLE FOR MOBILE
+        // ============================================
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth <= 900) {
+                if (!sidebar.contains(event.target) && !menuBtn.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // ============================================
+        // ACTIVE NAV LINK HIGHLIGHTING
+        // ============================================
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNavLink() {
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.pageYOffset >= sectionTop - 150) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNavLink);
+
+        // ============================================
+        // SMOOTH SCROLL FOR NAV LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const headerOffset = 100;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+
+                    // Close sidebar on mobile after clicking
+                    if (window.innerWidth <= 900) {
+                        document.getElementById('sidebar').classList.remove('open');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
